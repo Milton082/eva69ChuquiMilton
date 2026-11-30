@@ -2,3 +2,10 @@ node_modules/
 *.db
 *.db-shm
 *.db-wal
+
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+frontend/dist/
+frontend/.angular/

@@ -1,0 +1,67 @@
+<main class="page">
+  <header class="page-header">
+    <div class="badge">REGISTRO VEHICULAR</div>
+    <h1>Matrícula de vehículos</h1>
+    <p>Registra un vehículo y consulta los que ya están matriculados.</p>
+  </header>
+
+  <section class="panel form-panel">
+    <div class="section-title">
+      <div><span class="step">01</span><h2>Datos del vehículo</h2></div>
+      <span class="required-note">Todos los campos son obligatorios</span>
+    </div>
+    <form (ngSubmit)="registrar()">
+      <div class="form-grid">
+        <label>Placa
+          <input name="placa" [(ngModel)]="formulario.placa" placeholder="ABC-123" required>
+          <small>El guion debe ir en la cuarta posición.</small>
+        </label>
+        <label>Propietario
+          <input name="propietario" [(ngModel)]="formulario.propietario" placeholder="Nombre y apellido" required>
+        </label>
+        <label>Marca
+          <input name="marca" [(ngModel)]="formulario.marca" placeholder="Ej. Audi" required>
+        </label>
+        <label>Año de fabricación
+          <input name="fabricacion" type="number" step="1" [(ngModel)]="formulario.fabricacion" placeholder="2020" required>
+        </label>
+        <label class="wide-field">Valor comercial (USD)
+          <div class="money-input"><span>$</span><input name="valor_comercial" type="number" min="0" step="0.01" [(ngModel)]="formulario.valor_comercial" placeholder="0.00" required></div>
+        </label>
+      </div>
+      <p *ngIf="error" class="error-message" role="alert">{{ error }}</p>
+      <div class="form-footer">
+        <span class="calculated-note">El impuesto y el código se calculan al registrar.</span>
+        <button type="submit">Registrar vehículo <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </section>
+
+  <section class="records-section">
+    <div class="section-title list-title">
+      <div><span class="step">02</span><h2>Vehículos registrados</h2><span class="count">{{ vehiculos.length }}</span></div>
+      <span class="required-note">Datos guardados localmente</span>
+    </div>
+    <div *ngIf="cargando" class="empty-state">Cargando registros…</div>
+    <div *ngIf="!cargando && vehiculos.length === 0" class="empty-state">
+      <span class="empty-icon">▤</span><strong>Aún no hay vehículos</strong>
+      <span>Los registros aparecerán aquí después de guardarlos.</span>
+    </div>
+    <div *ngIf="vehiculos.length > 0" class="table-wrap">
+      <table>
+        <thead><tr><th>VEHÍCULO</th><th>PROPIETARIO</th><th>AÑO</th><th>VALOR COMERCIAL</th><th>IMPUESTO</th><th>CÓDIGO</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let vehiculo of vehiculos" [class.high-tax]="vehiculo.impuesto > 500">
+            <td><strong>{{ vehiculo.placa }}</strong><span class="sub-cell">{{ vehiculo.marca }}</span></td>
+            <td>{{ vehiculo.propietario }}</td>
+            <td>{{ vehiculo.fabricacion }}</td>
+            <td>{{ vehiculo.valor_comercial | currency:'USD':'symbol':'1.2-2' }}</td>
+            <td><strong>{{ vehiculo.impuesto | currency:'USD':'symbol':'1.2-2' }}</strong><span *ngIf="vehiculo.impuesto > 500" class="warning">⚠ Impuesto alto</span></td>
+            <td><span class="code">{{ vehiculo.codigo_revision }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <footer>Registro local · Sistema de matrícula vehicular</footer>
+</main>
